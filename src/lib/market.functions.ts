@@ -34,7 +34,7 @@ export const getQuoteConsensus = createServerFn({ method: "GET" })
   });
 
 export const getProviderStatus = createServerFn({ method: "GET" }).handler(async () =>
-  PROVIDERS.map((p) => ({ name: p.name, use: p.use, connected: p.secrets.filter((s) => Boolean(process.env[s])).length + (p.name === "Twelve Data" && process.env["UDC_TWELVE_DATA_API_KEY"] || p.name === "Financial Modeling Prep" && process.env["UDC_FINANCIAL_MODELING_PREP_API_KEY"] ? 1 : 0), total: p.secrets.length })),
+  PROVIDERS.map((p) => ({ name: p.name, use: p.use, connected: p.secrets.filter((s) => Boolean(process.env[s])).length + (p.name === "Twelve Data" && process.env["UDC_TWELVE_DATA_API_KEY"] || p.name === "Financial Modeling Prep" && process.env["UDC_FINANCIAL_MODELING_PREP_API_KEY"] || p.name === "freecurrencyapi" && process.env["UDC_FREECURRENCYAPI_API_KEY"] ? 1 : 0), total: p.secrets.length })),
 );
 
 export const getMarketQuotes = createServerFn({method:"GET"})

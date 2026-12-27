@@ -26,7 +26,7 @@ function candleRows(raw: unknown): Bar[] {
   return (Array.isArray(raw) ? raw : []).map(v => { const x=record(v); return { t:String(x["datetime"] ?? x["date"] ?? ""), o:num(x["open"]), h:num(x["high"]), l:num(x["low"]), c:num(x["close"]), v:num(x["volume"]) || 0 }; }).filter(b => [b.o,b.h,b.l,b.c].every(Number.isFinite)).sort((a,b) => a.t.localeCompare(b.t)).slice(-160);
 }
 
-const FMP_ALIASES: Record<string,string> = { US30:"^DJI", NAS100:"^NDX", SPX500:"^GSPC", GER40:"^GDAXI", UK100:"^FTSE", FRA40:"^FCHI", JPN225:"^N225", HK50:"^HSI", SENSEX:"^BSESN", NIFTY50:"^NSEI", BANKNIFTY:"^NSEBANK", "XAU/USD":"XAUUSD", "XAG/USD":"XAGUSD" };
+const FMP_ALIASES: Record<string,string> = { US30:"^DJI", NAS100:"^NDX", SPX500:"^GSPC", GER40:"^GDAXI", UK100:"^FTSE", FRA40:"^FCHI", JPN225:"^N225", HK50:"^HSI", SENSEX:"^BSESN", NIFTY50:"^NSEI", BANKNIFTY:"^NSEBANK", "XAU/USD":"GCUSD", "XAG/USD":"SIUSD" };
 
 async function fmpCandles(symbol: string, interval: Interval): Promise<CandleResult> {
   if (!env("UDC_FINANCIAL_MODELING_PREP_API_KEY")) return {ok:false,error:"Financial Modeling Prep is not connected."};
@@ -56,7 +56,8 @@ export async function fetchConnectedQuotes(symbols: string[]): Promise<{quotes:M
     }));
     quotes.push(...batch.filter((x):x is MarketQuote => x!==null));
   }
-  return quotes.length ? {quotes} : {quotes:[],error:"No quote snapshots returned. Check symbol coverage and provider plan."};
+  const missing = symbols.filter(s=>!quotes.some(q=>q.symbol===s));
+  return quotes.length ? {quotes,...(missing.length?{error:`No quote returned for ${missing.join(", ")}. Provider coverage or plan access may be required.`}:{})} : {quotes:[],error:"No quote snapshots returned. Check symbol coverage and provider plan."};
 }
 
 async function twelveData(symbol: string, interval: Interval): Promise<CandleResult> {
@@ -163,6 +164,11 @@ function pick(source: Record<string, unknown>, transform: (v: unknown) => number
 }
 
 export async function fetchFxConsensus() {
+  const connectedRates: RateRow[] = [];
+  if(env("UDC_FREECURRENCYAPI_API_KEY")) {
+    try {const raw=record(await connectedJson("udc_freecurrencyapi","UDC_FREECURRENCYAPI_API_KEY",`/v1/latest?base_currency=USD&currencies=${FX.join(",")}`));connectedRates.push({provider:"freecurrencyapi",rates:pick(record(raw["data"]))});}
+    catch {connectedRates.push({provider:"freecurrencyapi",rates:{},error:"Could not load rates. Check your connection and monthly quota."});}
+  }
   const rows = await Promise.all([
     rateProvider("ExchangeRate-API", "EXCHANGERATE_API_KEY", async (k) => pick(record(record(await getJson(`https://v6.exchangerate-api.com/v6/${encodeURIComponent(k)}/latest/USD`))["conversion_rates"]))),
     rateProvider("freecurrencyapi", "FREECURRENCYAPI_KEY", async (k) => pick(record(record(await getJson(`https://api.freecurrencyapi.com/v1/latest?currencies=${FX.join(",")}`, { apikey: k }))["data"]))),
@@ -178,7 +184,7 @@ export async function fetchFxConsensus() {
       return Object.fromEntries(FX.map((c) => [c, c === "EUR" ? 1 / usd : num(rates[c]) / usd]).filter(([, v]) => Number.isFinite(v as number)));
     }),
   ]);
-  return rows.filter((r): r is RateRow => r !== null);
+  return [...connectedRates,...rows.filter((r): r is RateRow => r !== null)];
 }
 
 type QuoteRow = { provider: string; price?: number; changePct?: number; error?: string };
