@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the combined market research features in src/components/market and src/lib, with file-based TanStack routes; preserves compatible source capabilities without importing competing app entrypoints.
+- Public Deriv streaming is browser-side; keyed market providers are server functions through verified connector names, so credentials never enter client bundles.

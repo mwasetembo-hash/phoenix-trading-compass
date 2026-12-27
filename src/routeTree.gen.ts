@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChartsRouteImport } from './routes/charts'
+import { Route as ConnectionsRouteImport } from './routes/connections'
+import { Route as FlowRouteImport } from './routes/flow'
+import { Route as HeatmapRouteImport } from './routes/heatmap'
+import { Route as MarketsRouteImport } from './routes/markets'
+import { Route as MoneyFlowRouteImport } from './routes/money-flow'
+import { Route as ScreenerRouteImport } from './routes/screener'
+import { Route as SignalsRouteImport } from './routes/signals'
+import { Route as StrategyRouteImport } from './routes/strategy'
+import { Route as ToolsRouteImport } from './routes/tools'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChartsRoute = ChartsRouteImport.update({
+  id: '/charts',
+  path: '/charts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConnectionsRoute = ConnectionsRouteImport.update({
+  id: '/connections',
+  path: '/connections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FlowRoute = FlowRouteImport.update({
+  id: '/flow',
+  path: '/flow',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HeatmapRoute = HeatmapRouteImport.update({
+  id: '/heatmap',
+  path: '/heatmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketsRoute = MarketsRouteImport.update({
+  id: '/markets',
+  path: '/markets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MoneyFlowRoute = MoneyFlowRouteImport.update({
+  id: '/money-flow',
+  path: '/money-flow',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScreenerRoute = ScreenerRouteImport.update({
+  id: '/screener',
+  path: '/screener',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignalsRoute = SignalsRouteImport.update({
+  id: '/signals',
+  path: '/signals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StrategyRoute = StrategyRouteImport.update({
+  id: '/strategy',
+  path: '/strategy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/charts': typeof ChartsRoute
+  '/connections': typeof ConnectionsRoute
+  '/flow': typeof FlowRoute
+  '/heatmap': typeof HeatmapRoute
+  '/markets': typeof MarketsRoute
+  '/money-flow': typeof MoneyFlowRoute
+  '/screener': typeof ScreenerRoute
+  '/signals': typeof SignalsRoute
+  '/strategy': typeof StrategyRoute
+  '/tools': typeof ToolsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/charts': typeof ChartsRoute
+  '/connections': typeof ConnectionsRoute
+  '/flow': typeof FlowRoute
+  '/heatmap': typeof HeatmapRoute
+  '/markets': typeof MarketsRoute
+  '/money-flow': typeof MoneyFlowRoute
+  '/screener': typeof ScreenerRoute
+  '/signals': typeof SignalsRoute
+  '/strategy': typeof StrategyRoute
+  '/tools': typeof ToolsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/charts': typeof ChartsRoute
+  '/connections': typeof ConnectionsRoute
+  '/flow': typeof FlowRoute
+  '/heatmap': typeof HeatmapRoute
+  '/markets': typeof MarketsRoute
+  '/money-flow': typeof MoneyFlowRoute
+  '/screener': typeof ScreenerRoute
+  '/signals': typeof SignalsRoute
+  '/strategy': typeof StrategyRoute
+  '/tools': typeof ToolsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/charts'
+    | '/connections'
+    | '/flow'
+    | '/heatmap'
+    | '/markets'
+    | '/money-flow'
+    | '/screener'
+    | '/signals'
+    | '/strategy'
+    | '/tools'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/charts'
+    | '/connections'
+    | '/flow'
+    | '/heatmap'
+    | '/markets'
+    | '/money-flow'
+    | '/screener'
+    | '/signals'
+    | '/strategy'
+    | '/tools'
+  id:
+    | '__root__'
+    | '/'
+    | '/charts'
+    | '/connections'
+    | '/flow'
+    | '/heatmap'
+    | '/markets'
+    | '/money-flow'
+    | '/screener'
+    | '/signals'
+    | '/strategy'
+    | '/tools'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChartsRoute: typeof ChartsRoute
+  ConnectionsRoute: typeof ConnectionsRoute
+  FlowRoute: typeof FlowRoute
+  HeatmapRoute: typeof HeatmapRoute
+  MarketsRoute: typeof MarketsRoute
+  MoneyFlowRoute: typeof MoneyFlowRoute
+  ScreenerRoute: typeof ScreenerRoute
+  SignalsRoute: typeof SignalsRoute
+  StrategyRoute: typeof StrategyRoute
+  ToolsRoute: typeof ToolsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/charts': {
+      id: '/charts'
+      path: '/charts'
+      fullPath: '/charts'
+      preLoaderRoute: typeof ChartsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/connections': {
+      id: '/connections'
+      path: '/connections'
+      fullPath: '/connections'
+      preLoaderRoute: typeof ConnectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/flow': {
+      id: '/flow'
+      path: '/flow'
+      fullPath: '/flow'
+      preLoaderRoute: typeof FlowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/heatmap': {
+      id: '/heatmap'
+      path: '/heatmap'
+      fullPath: '/heatmap'
+      preLoaderRoute: typeof HeatmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/markets': {
+      id: '/markets'
+      path: '/markets'
+      fullPath: '/markets'
+      preLoaderRoute: typeof MarketsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/money-flow': {
+      id: '/money-flow'
+      path: '/money-flow'
+      fullPath: '/money-flow'
+      preLoaderRoute: typeof MoneyFlowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/screener': {
+      id: '/screener'
+      path: '/screener'
+      fullPath: '/screener'
+      preLoaderRoute: typeof ScreenerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signals': {
+      id: '/signals'
+      path: '/signals'
+      fullPath: '/signals'
+      preLoaderRoute: typeof SignalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/strategy': {
+      id: '/strategy'
+      path: '/strategy'
+      fullPath: '/strategy'
+      preLoaderRoute: typeof StrategyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChartsRoute: ChartsRoute,
+  ConnectionsRoute: ConnectionsRoute,
+  FlowRoute: FlowRoute,
+  HeatmapRoute: HeatmapRoute,
+  MarketsRoute: MarketsRoute,
+  MoneyFlowRoute: MoneyFlowRoute,
+  ScreenerRoute: ScreenerRoute,
+  SignalsRoute: SignalsRoute,
+  StrategyRoute: StrategyRoute,
+  ToolsRoute: ToolsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

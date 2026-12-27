@@ -1,0 +1,51 @@
+[
+  {
+    "capability": "Code and routes",
+    "source": "five GitHub repositories",
+    "outcome": "preserve compatible combined Phoenix source",
+    "status": "pending",
+    "next_action": "Import and exercise all routes"
+  },
+  {
+    "capability": "Flow reference",
+    "source": "image and three uploaded videos",
+    "outcome": "match light mobile layout; retain dense flow and bubbles",
+    "status": "pending",
+    "next_action": "Verify visual match"
+  },
+  {
+    "capability": "Live market data",
+    "source": "Deriv and FMP",
+    "outcome": "public ticks and secure provider snapshots",
+    "status": "pending",
+    "next_action": "Verify timestamped data"
+  },
+  {
+    "capability": "Database and identities",
+    "source": "source imports",
+    "outcome": "no application table usage detected in main source; unused provider boilerplate in Pulse",
+    "status": "pending",
+    "next_action": "Confirm no existing records required"
+  },
+  {
+    "capability": "Other provider adapters",
+    "source": "Phoenix source",
+    "outcome": "retain adapters without copying exposed credentials",
+    "status": "pending",
+    "next_action": "Connect providers securely"
+  },
+  {
+    "capability": "Freecurrencyapi",
+    "source": "user request",
+    "outcome": "secure approval workflow",
+    "status": "pending",
+    "next_action": "Obtain user approval"
+  },
+  {
+    "capability": "Trading execution",
+    "source": "owner confirmation",
+    "outcome": "excluded: analysis only",
+    "status": "pending",
+    "next_action": "Verify no broker orders"
+  }
+]
